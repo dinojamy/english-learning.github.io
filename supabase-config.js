@@ -1,6 +1,33 @@
-// Supabase 프로젝트 설정을 여기에 입력하세요.
-// Supabase 대시보드 → Project Settings → API 에서 확인할 수 있습니다.
-window.VOCA_SUPABASE_CONFIG = {
-    url: "https://iijibiuvegnecmksqgzl.supabase.co",
-    publishableKey: "sb_publishable_Ae6zudc7H_fqrfTZipl8EQ_edzzlEeW",
-};
+//supabase api connect
+import { createClient } from '@supabase/supabase-js'
+
+export const supabase = createClient(
+  import.meta.env.VITE_SUPABASE_URL,
+  import.meta.env.VITE_SUPABASE_ANON_KEY
+)
+
+// 회원가입
+export async function signUp(email, password) {
+  const { data, error } = await supabase.auth.signUp({ email, password })
+  if (error) throw error
+  return data
+}
+
+// 로그인
+export async function signIn(email, password) {
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+  if (error) throw error
+  return data
+}
+
+// 로그아웃
+export async function signOut() {
+  const { error } = await supabase.auth.signOut()
+  if (error) throw error
+}
+
+// 현재 로그인 상태
+export async function getUser() {
+  const { data } = await supabase.auth.getUser()
+  return data.user
+}
