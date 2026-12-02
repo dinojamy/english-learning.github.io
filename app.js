@@ -1,8 +1,8 @@
 "use strict";
 
 const SUPABASE_CONFIG = window.VOCA_SUPABASE_CONFIG || {};
-const SUPABASE_URL = SUPABASE_CONFIG.url || "";
-const SUPABASE_PUBLISHABLE_KEY = SUPABASE_CONFIG.publishableKey || "";
+const SUPABASE_URL = SUPABASE_CONFIG.url || "https://iijibiuvegnecmksqgzl.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = SUPABASE_CONFIG.publishableKey || "sb_publishable_Ae6zudc7H_fqrfTZipl8EQ_edzzlEeW";
 const supabaseClient =
     window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY
         ? window.supabase.createClient(
